@@ -1,0 +1,11 @@
+{
+  "data_mode": "fixture",
+  "default_speed": 120,
+  "playback_speeds": [60, 120, 240],
+  "steps": [
+    {"valid_at": "2026-11-27T08:00:00Z", "scenario_id": "rain-none"},
+    {"valid_at": "2026-11-27T09:00:00Z", "scenario_id": "rain-advisory"},
+    {"valid_at": "2026-11-27T09:30:00Z", "scenario_id": "rain-warning"},
+    {"valid_at": "2026-11-27T10:00:00Z", "scenario_id": "rain-extreme"}
+  ]
+}

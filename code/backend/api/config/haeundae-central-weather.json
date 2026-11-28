@@ -1,0 +1,8 @@
+{
+  "operation": "getUltraSrtNcst",
+  "site": {
+    "area_id": "haeundae-central-hotel",
+    "point": { "lat": 35.16094, "lon": 129.1672 },
+    "grid": { "nx": 99, "ny": 75 }
+  }
+}

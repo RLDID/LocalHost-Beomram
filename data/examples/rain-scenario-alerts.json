@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "fixture",
+  "status": "ok",
+  "as_of": "2026-11-27T09:00:00Z",
+  "scenario_id": "rain-advisory",
+  "scenario_options": [
+    {
+      "scenario_id": "rain-none",
+      "label": "무강수·특보 없음",
+      "rain_mm": 0,
+      "interval_min": 60,
+      "mock_alert_level": "none"
+    },
+    {
+      "scenario_id": "rain-advisory",
+      "label": "강한 비·모의 호우주의보",
+      "rain_mm": 25,
+      "interval_min": 60,
+      "mock_alert_level": "advisory"
+    },
+    {
+      "scenario_id": "rain-warning",
+      "label": "집중호우·모의 호우경보",
+      "rain_mm": 50,
+      "interval_min": 60,
+      "mock_alert_level": "warning"
+    },
+    {
+      "scenario_id": "rain-extreme",
+      "label": "도심 대규모 침수",
+      "rain_mm": 120,
+      "interval_min": 60,
+      "mock_alert_level": "warning"
+    }
+  ],
+  "alerts": []
+}

@@ -1,0 +1,13 @@
+{
+  "grid_id": "grid-demo-01",
+  "data_mode": "fixture",
+  "valid_at": "2026-11-27T09:00:00Z",
+  "west": 129.311,
+  "south": 35.541,
+  "cell_width": 0.0002,
+  "cell_height": 0.0002,
+  "rows": [
+    [0, 0.1, 0.4],
+    [0.2, {"depth_range_m": [0.1, 0.4]}, 0]
+  ]
+}

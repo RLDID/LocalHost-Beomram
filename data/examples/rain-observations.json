@@ -1,0 +1,27 @@
+{
+  "interval_min": 60,
+  "timezone": "Asia/Seoul",
+  "method": "difference_of_consecutive_same_day_hourly_cumulative_rain_mm",
+  "events": [
+    {
+      "id": "chaba-2016-ulsan",
+      "label": "2016 태풍 차바",
+      "station": {"id": "152", "name": "울산"},
+      "source_url": "https://www.weather.go.kr/w/weather/land/city-obs.do?stn=152&tm=2016.10.05.12%3A00",
+      "observations": [
+        {"start_at": "2016-10-05T10:00:00+09:00", "end_at": "2016-10-05T11:00:00+09:00", "start_daily_mm": 102.4, "end_daily_mm": 200.7, "rain_mm": 98.3},
+        {"start_at": "2016-10-05T11:00:00+09:00", "end_at": "2016-10-05T12:00:00+09:00", "start_daily_mm": 200.7, "end_daily_mm": 263.5, "rain_mm": 62.8}
+      ]
+    },
+    {
+      "id": "heavy-rain-2024-geoje",
+      "label": "2024년 9월 집중호우",
+      "station": {"id": "294", "name": "거제"},
+      "source_url": "https://www.weather.go.kr/w/weather/land/city-obs.do?stn=294&tm=2024.09.21.20%3A00",
+      "observations": [
+        {"start_at": "2024-09-21T18:00:00+09:00", "end_at": "2024-09-21T19:00:00+09:00", "start_daily_mm": 210.0, "end_daily_mm": 265.4, "rain_mm": 55.4},
+        {"start_at": "2024-09-21T19:00:00+09:00", "end_at": "2024-09-21T20:00:00+09:00", "start_daily_mm": 265.4, "end_daily_mm": 316.9, "rain_mm": 51.5}
+      ]
+    }
+  ]
+}

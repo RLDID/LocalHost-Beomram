@@ -1,0 +1,31 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #18343b; background: #f4f6f3; font: 15px/1.5 system-ui, sans-serif }
+main { width: min(1200px, 100%); margin: auto; padding: 26px clamp(14px, 4vw, 44px) 48px }
+header, form { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+header { border-bottom: 1px solid #bdceca; padding-bottom: 12px }
+.brand { font-weight: 800; font-size: 22px; color: #13594d }
+header p { margin: 0; color: #536961; font-size: 13px }
+header a { margin-inline-start: auto }
+h1 { margin: 24px 0 14px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.04em }
+h2 { font-size: 18px; margin: 0 0 9px }
+form { margin-bottom: 24px; gap: 8px }
+label { font-size: 14px; font-weight: 650; margin-right: 2px }
+button, select { min-height: 40px; border-radius: 6px; border: 1px solid #9aada6; font: inherit; padding: 5px 10px; background: white; color: inherit }
+#play { background: #1f594d; color: white; cursor: pointer }
+#notice:empty { display: none }
+.map-box {
+  position: relative; border: 1px solid #c8d4cd; border-radius: 10px; overflow: hidden; background: #f2f2eb;
+}
+#map { width: 100%; height: clamp(325px, 54vh, 510px) }
+#map [aria-label="침수 구역 범례"] {
+  --beomram-legend-max-width: calc(100% - var(--person-inset-width, var(--map-inset-width, 208px)) - 3 * var(--person-inset-gap, 6px));
+}
+#person { pointer-events: none }
+.map-credit { margin: 0; padding: 5px 9px; background: white; color: #50645e; font-size: 11px }
+a { color: #235649 }
+.family { max-width: 600px }
+.family output { display: block; font-weight: 700; font-size: clamp(36px, 9vw, 60px); color: #13594d }
+@media (max-width: 740px) {
+  #map { height: 340px }
+  #map [role="img"] > span + span { left: auto !important; right: 13px; max-width: 36vw; white-space: normal }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="beomram-naver-map-id" content="__MAP_APP_ID__">
+  <title>T09 지점 시뮬레이터 · 범람</title>
+  <link rel="stylesheet" href="./example.css">
+</head>
+<body>
+  <main>
+    <header><span class="brand">범람</span><p>T09 지점 시뮬레이터</p><a href="./family.html" target="_blank" rel="noopener">가족용 수심 열기</a></header>
+    <h1>등록 지점의 침수 상황</h1>
+    <form id="controls">
+      <label for="stage">합성 프레임</label>
+      <select id="stage" disabled>
+        <option value="outlook">해운대 · 17:30 · 0 cm</option>
+        <option value="warning">해운대 · 17:45 · 10 cm</option>
+        <option value="danger">해운대 · 17:50 · 40 cm</option>
+        <option value="fraction">해운대 · 소수 수심 12.5 cm</option>
+        <option value="range">해운대 · 수심 구간 40–60 cm</option>
+        <option value="geoje">거제 수월 · 미산출</option>
+      </select>
+      <button type="button" id="play" disabled>0 → 10 → 40 cm 재생</button>
+    </form>
+    <p id="notice" role="status"></p>
+    <section><h2>네이버 일반지도</h2>
+      <div class="map-box">
+        <div id="map" aria-label="등록 지점 지도와 지형·침수 구역"></div>
+        <div id="person" data-person-inset></div>
+      </div>
+      <p class="map-credit" hidden>한 블록 지형·건물 ·
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·
+        <a href="https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn">FABDEM V1-2, Neal &amp; Hawker</a>
+      </p>
+    </section>
+  </main>
+  <script type="module" src="./example.js"></script>
+</body>
+</html>

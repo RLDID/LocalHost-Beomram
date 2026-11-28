@@ -1,0 +1,690 @@
+.care-app {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #f2f5f8;
+  color: var(--color-ink);
+}
+.care-header {
+  /* 스크롤해도 따라오는 고정 헤더. 누르면 새로고침한다. */
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(8px);
+  padding: 8px max(14px, calc((100% - 680px) / 2));
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+}
+.care-app button.care-brand-btn {
+  min-height: 44px;
+  padding: 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+.care-header > div:last-child:not(:first-child) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.care-header span {
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+.care-body {
+  width: min(100%, 710px);
+  margin: 0 auto;
+  padding: 12px 12px 32px;
+}
+.care-app:has(.care-has-tabs, .care-ward-view) {
+  --care-family-width: 430px;
+  width: min(100%, var(--care-family-width));
+  margin-inline: auto;
+}
+.care-body:is(.care-has-tabs, .care-ward-view) .care-panel {
+  padding: 17px;
+}
+.care-body:is(.care-has-tabs, .care-ward-view) h1 {
+  font-size: 22px;
+}
+.care-body.care-has-tabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-bottom: 0;
+}
+.care-app:has(.care-operator) .care-header {
+  padding: 7px max(20px, calc((100% - 1600px) / 2));
+}
+.care-body.care-operator {
+  width: min(100%, 1640px);
+  padding: 16px 20px 24px;
+}
+.care-operator-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+.care-operator-heading .care-title,
+.care-operator-heading .care-stage {
+  margin: 0;
+}
+.care-operator-heading .care-stage {
+  gap: 24px;
+  padding: 7px 14px;
+}
+.care-operator-heading .care-title h1 {
+  font-size: clamp(24px, 2.3vw, 32px);
+}
+.care-mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.care-rainfall {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 8px 12px;
+  background: white;
+  border-bottom: 1px solid var(--color-line);
+}
+.care-body .care-rainfall h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+}
+.care-rainfall strong {
+  font-size: 18px;
+  color: var(--color-water-700);
+  font-variant-numeric: tabular-nums;
+}
+.care-rainfall .care-muted { font-size: 13px; }
+.care-operator-grid.is-current { grid-template-columns: minmax(0, 1fr); }
+.care-operator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 22vw, 310px);
+  align-items: start;
+  gap: 14px;
+}
+.care-operator-controls .care-panel {
+  padding: 12px;
+}
+.care-operator-controls .care-phase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.care-scene-panel { min-width: 0; }
+.care-scene-views {
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e3eae7;
+}
+.care-scene-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.care-scene-person {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 13px;
+  box-shadow: 0 4px 18px #152c3c26;
+}
+.care-body .care-scene-notice {
+  color: var(--color-alert-strong);
+  font-size: 13px;
+}
+.care-operator-controls .care-panel h2 {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+.care-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.care-operator-controls .care-panel-heading h2 { margin: 0; }
+.care-operator-controls .care-panel .care-reset-trigger {
+  min-height: 30px;
+  padding: 2px 9px;
+  font-size: 13px;
+  color: var(--color-alert-strong);
+}
+.care-reset-dialog {
+  width: min(400px, calc(100% - 32px));
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  color: var(--color-ink);
+  background: white;
+}
+.care-reset-dialog::backdrop { background: rgb(13 30 43 / 48%); }
+.care-operator-controls .care-panel :is(select, button, input[type='number']) {
+  min-height: 36px;
+  padding: 4px 9px;
+}
+.care-operator-controls .care-panel input[type='range'] {
+  min-height: 24px;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--color-water-700);
+}
+.care-operator-controls .care-actions { margin-top: 8px; }
+.care-operator-controls time { font-variant-numeric: tabular-nums; }
+.care-operator-controls .care-control-row {
+  display: grid;
+  grid-template-columns: 4.4em minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0;
+  font-size: 14px;
+}
+.care-operator-controls .care-control-row select { min-width: 0; margin: 0; }
+.care-operator-controls .care-pattern-info {
+  margin-top: 7px;
+  padding: 9px 10px;
+  border-left: 3px solid var(--color-water-700);
+  background: var(--color-water-100);
+  border-radius: 4px;
+  color: var(--color-water-900);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.care-body .care-pattern-info p,
+.care-body .care-time-seek p { margin: 0; font-size: inherit; }
+.care-pattern-info a { display: block; color: inherit; text-decoration: underline; }
+.care-pattern-info summary { cursor: pointer; }
+.care-pattern-info > div,
+.care-sim-clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.care-operator-controls .care-pattern-info button {
+  min-height: 26px;
+  padding: 1px 7px;
+  color: var(--color-water-900);
+  font-size: 12px;
+}
+.care-operator-controls .care-rain-adjust {
+  display: grid;
+  grid-template-columns: minmax(40px, 1fr) 4em auto auto;
+  align-items: center;
+  gap: 2px 5px;
+}
+.care-rain-adjust label { grid-column: 1 / -1; }
+.care-operator-controls .care-rain-adjust input { min-width: 0; margin: 0; }
+.care-operator-controls .care-rain-adjust span { color: var(--color-ink-soft); font-size: 13px; }
+.care-sim-clock {
+  margin: 12px 0 5px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 9px;
+}
+.care-sim-clock strong { display: block; font-size: 22px; line-height: 1.15; }
+.care-sim-clock span { color: var(--color-ink-soft); font-size: 13px; }
+.care-clock-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+.care-time-jumps,
+.care-time-seek form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+}
+.care-time-seek {
+  margin-top: 9px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 6px;
+  font-size: 13px;
+}
+.care-time-seek summary { cursor: pointer; color: var(--color-water-900); font-weight: 650; }
+.care-time-seek form { grid-template-columns: minmax(0, 1fr) auto; margin: 5px 0; }
+.care-time-seek form label { grid-column: 1 / -1; font-size: 13px; }
+.care-time-seek form input { min-width: 0; min-height: 36px; margin: 0; padding: 4px; }
+.care-time-seek p { color: var(--color-ink-soft); }
+@media (min-width: 801px) {
+  .care-app:has(.care-operator) {
+    height: 100svh;
+    min-height: 600px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .care-body.care-operator {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .care-operator-grid {
+    flex: 1;
+    min-height: 320px;
+    max-height: 900px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .care-scene-panel {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .care-scene-views { flex: 1; }
+  .care-operator-controls {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .care-operator-controls .care-panel:last-child { margin-bottom: 0; }
+}
+@media (max-width: 800px) {
+  .care-operator-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .care-scene-views { height: clamp(350px, 60svh, 600px); }
+  .care-operator-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .care-body.care-operator { padding: 12px 10px; }
+  .care-operator-heading { align-items: stretch; flex-direction: column; gap: 6px; }
+  .care-operator-controls { grid-template-columns: minmax(0, 1fr); }
+}
+.care-title {
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+.care-body h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+.care-body h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 740;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.care-body p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.care-body .care-brow {
+  margin: 0 0 5px;
+  color: var(--color-water-700);
+  font-weight: 700;
+  font-size: 13px;
+}
+.care-panel {
+  padding: 14px;
+  margin-bottom: 10px;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+.care-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  background: var(--color-water-100);
+  border-radius: 12px;
+  color: var(--color-water-900);
+}
+.care-stage span:first-child {
+  font-weight: 720;
+}
+.care-stage small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.care-stage span:last-child {
+  text-align: right;
+  font-size: 13px;
+}
+.care-stage.is-danger,
+.care-body .care-error {
+  background: var(--color-alert-soft);
+  color: #942a28;
+}
+.care-body .care-error {
+  padding: 12px;
+  border-radius: 10px;
+}
+.care-app button,
+.care-app select,
+.care-app input {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #cbd5df;
+  color: var(--color-ink);
+}
+.care-app button {
+  background: white;
+  padding: 8px 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.care-app button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+.care-app button.care-primary,
+.care-app button[aria-pressed='true'] {
+  background: var(--color-water-700);
+  color: white;
+  border-color: var(--color-water-700);
+}
+.care-app button.care-danger {
+  color: var(--color-alert-strong);
+  background: var(--color-alert-soft);
+  border-color: #efb1ac;
+}
+.care-app button.care-text-btn {
+  padding: 4px 6px;
+  min-height: 40px;
+  background: transparent;
+  border: 0;
+  color: var(--color-water-700);
+  font-size: 14px;
+}
+.care-app select,
+.care-app input {
+  display: block;
+  width: 100%;
+  margin: 5px 0 8px;
+  padding: 8px 10px;
+  background: white;
+}
+.care-app label {
+  display: block;
+  font-size: 15px;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+.care-muted {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.care-depth-reading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0 4px;
+}
+.care-depth-reading svg {
+  width: clamp(105px, 36%, 142px);
+  border-radius: 8px;
+}
+.care-depth-reading figcaption {
+  display: grid;
+  gap: 4px;
+}
+.care-depth-reading strong {
+  color: var(--color-water-700);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.care-depth-reading small,
+.care-depth-unavailable {
+  color: var(--color-muted);
+}
+.care-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.care-body .care-status {
+  font-size: 22px;
+  font-weight: 720;
+}
+.care-body .care-urgent {
+  color: var(--color-alert-strong);
+}
+.care-actions,
+.care-phase {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 6px;
+}
+.care-actions button {
+  flex: 1;
+}
+.care-body .care-ward h2 {
+  font-size: 29px;
+}
+.care-ward .care-actions button {
+  min-height: 54px;
+  font-size: 19px;
+}
+/* 피보호자(어르신) 화면은 글자·버튼·대피 카드를 통째로 한 단계 크게 보여 준다. */
+.care-body.care-ward-view {
+  --care-body-zoom: 1.15;
+  zoom: var(--care-body-zoom);
+}
+.care-app:has(.care-ward-view) .care-header span,
+.care-app:has(.care-ward-view) .care-header button.care-text-btn {
+  font-size: 17px;
+}
+.care-body.care-ward-view .care-ward p {
+  font-size: 19px;
+}
+.care-login {
+  max-width: 430px;
+  margin: 8vh auto 0;
+}
+.care-login label {
+  margin-top: 24px;
+}
+@media (max-width: 430px) {
+  .care-panel {
+    padding: 17px;
+  }
+  .care-body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* 대피 카드의 확인 체크: 공통 버튼 모양(테두리·배경·눌림 색)을 쓰지 않는다 */
+@media (prefers-reduced-motion: no-preference) {
+  .care-check.is-saved svg path {
+    stroke-dasharray: 26;
+    animation: care-check-draw 320ms ease-out 1;
+  }
+}
+@keyframes care-check-draw {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-app .care-check,
+  .care-check span { transition: none; }
+  .care-app .care-check:is(:hover, :active) { transform: none; }
+}
+.care-app button.care-check,
+.care-app button.care-check[aria-pressed='true'],
+.care-app button.care-check:disabled {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  color: inherit;
+  opacity: 1;
+}
+
+/* 대피 카드는 큰 글씨 위계를 따로 쓴다: 공통 제목·문단 여백을 덮어쓴다 */
+.care-body .care-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+/* 피보호자가 받은 카드: 제목을 한두 줄로 줄여 아래 인물 그림과 '확인했어요'가 첫 화면에 더 보이게 한다 */
+.care-body .care-card-ward h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+/* 해야 할 행동(예: 밖에 나가지 말고 위층으로)을 흰 띠로 칠해 한눈에 들어오게 한다 */
+.care-card-ward-order {
+  padding: 0 6px;
+  color: var(--color-alert-strong, #a91d16);
+  background: #fff;
+  border-radius: 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (max-width: 359px) {
+  .care-body .care-card-ward h2 {
+    font-size: 1.25rem;
+  }
+}
+.care-body .care-card h3,
+.care-body .care-card p {
+  margin: 0;
+}
+.care-body .care-panel .rounded-2xl p {
+  margin: 0;
+}
+
+/* 대피 카드 미리보기 모달 */
+.care-app dialog.care-modal {
+  width: calc(min(100vw, var(--care-family-width) / var(--care-body-zoom, 1)) - 24px);
+  max-height: 88vh;
+  /* Tailwind 기본 스타일이 dialog의 가운데 정렬 여백을 지우므로 다시 가운데에 둔다 */
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 20px 60px rgb(14 23 38 / 0.35);
+  overflow: hidden;
+}
+.care-app dialog.care-modal::backdrop {
+  background: rgb(14 23 38 / 0.55);
+}
+
+/* 보호자 아래 탭 막대(홈 · 가족) */
+.care-tabbar {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: rgb(255 255 255 / 0.97);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-line);
+  box-shadow: 0 -4px 18px rgb(14 23 38 / 0.08);
+}
+.care-app .care-tabbar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.care-app .care-tabbar button[aria-current='page'] {
+  background: var(--color-water-50);
+  color: var(--color-water-700);
+}
+
+/* 지도 위에 겹치는 인물(수심) 그림 */
+.care-map-figure {
+  position: absolute;
+  right: 8px;
+  bottom: 40px;
+  width: 31%;
+  max-width: 132px;
+  padding: 4px;
+  background: rgb(255 255 255 / 0.94);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(14 23 38 / 0.16);
+}
+.care-map-figure .care-depth-reading {
+  display: block;
+  margin: 0;
+}
+.care-map-figure .care-depth-reading svg {
+  display: block;
+  width: 100%;
+}
+.care-map-figure .care-depth-reading figcaption {
+  display: block;
+  padding: 2px 2px 0;
+  text-align: center;
+}
+.care-map-figure .care-depth-reading figcaption span,
+.care-map-figure .care-depth-reading figcaption small {
+  display: none;
+}
+.care-map-figure .care-depth-reading strong {
+  font-size: 15px;
+}
+.care-map-figure .care-depth-unavailable {
+  margin: 0;
+  padding: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 고정 헤더 높이. 스크롤 중 따라오는 위험 경보가 헤더 밑으로 숨지 않게 그 아래에 붙인다. */
+.care-app {
+  --care-header-h: 61px;
+}
+.care-app .care-header {
+  box-sizing: border-box;
+  min-height: var(--care-header-h);
+}
+.care-app .care-risk-alarm {
+  top: calc(var(--care-header-h) + 8px);
+}

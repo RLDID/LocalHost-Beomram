@@ -1,0 +1,59 @@
+{
+  "description": "실자료 API 규격을 검증하는 작성 예시. 실측 응답이나 배포용 데이터가 아니다. 각 body가 범람의 개별 HTTP 응답이다.",
+  "cases": [
+    {
+      "id": "verified-no-alert",
+      "route": "/api/v1/alerts",
+      "http_status": 200,
+      "body": {
+        "schema_version": "1.0",
+        "data_mode": "live",
+        "status": "ok",
+        "as_of": "2026-11-27T08:00:00Z",
+        "alerts": []
+      }
+    },
+    {
+      "id": "alert-source-unconfirmed",
+      "route": "/api/v1/alerts",
+      "http_status": 200,
+      "body": {
+        "schema_version": "1.0",
+        "data_mode": "live",
+        "status": "no_data",
+        "as_of": null,
+        "alerts": [],
+        "reason": "대상 구역의 최신 공식 특보를 확인할 수 없습니다."
+      }
+    },
+    {
+      "id": "no-published-forecast",
+      "route": "/api/v1/flood-forecast",
+      "http_status": 200,
+      "body": {
+        "schema_version": "1.0",
+        "data_mode": "live",
+        "status": "no_data",
+        "point": {
+          "lat": 35.54,
+          "lon": 129.31
+        },
+        "run_id": null,
+        "issued_at": null,
+        "frames": [],
+        "reason": "이 지점에 공개된 예측 회차가 없습니다."
+      }
+    },
+    {
+      "id": "service-unavailable",
+      "route": "/api/v1/alerts",
+      "http_status": 503,
+      "body": {
+        "error": {
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "조회 서비스를 일시적으로 사용할 수 없습니다."
+        }
+      }
+    }
+  ]
+}

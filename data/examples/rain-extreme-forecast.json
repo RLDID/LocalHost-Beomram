@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "fixture",
+  "status": "ok",
+  "scenario_id": "rain-extreme",
+  "run_id": "demo-rain-extreme-01",
+  "issued_at": "2026-11-27T08:00:00Z",
+  "point": {"lat": 35.54, "lon": 129.31},
+  "frames": [
+    {
+      "valid_at": "2026-11-27T10:00:00Z",
+      "quality": "estimated",
+      "depth_m": 1.50,
+      "depth_range_m": null,
+      "risk_types": ["flood"],
+      "extent": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "low-ground",
+            "properties": {"label": "가상 중심 저지대", "depth_range_m": [1.2, 1.8]},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[[129.3080, 35.5391], [129.3114, 35.5391], [129.3114, 35.5410], [129.3092, 35.5413], [129.3080, 35.5404], [129.3080, 35.5391]]]
+            }
+          },
+          {
+            "type": "Feature",
+            "id": "adjacent-road",
+            "properties": {"label": "가상 인접 도로", "depth_range_m": [0.5, 1.0]},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[[129.3114, 35.5396], [129.3137, 35.5398], [129.3156, 35.5407], [129.3156, 35.5411], [129.3137, 35.5402], [129.3114, 35.5400], [129.3114, 35.5396]]]
+            }
+          },
+          {
+            "type": "Feature",
+            "id": "outer-block",
+            "properties": {"label": "가상 외곽 블록", "depth_range_m": [0.1, 0.5]},
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[[129.3156, 35.5403], [129.3188, 35.5403], [129.3188, 35.5416], [129.3160, 35.5419], [129.3156, 35.5411], [129.3156, 35.5403]]]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

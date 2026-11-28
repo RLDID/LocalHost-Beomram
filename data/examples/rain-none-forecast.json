@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "fixture",
+  "status": "ok",
+  "scenario_id": "rain-none",
+  "run_id": "demo-rain-none-01",
+  "issued_at": "2026-11-27T08:00:00Z",
+  "point": {
+    "lat": 35.54,
+    "lon": 129.31
+  },
+  "frames": [
+    {
+      "valid_at": "2026-11-27T08:00:00Z",
+      "quality": "estimated",
+      "depth_m": 0,
+      "depth_range_m": null,
+      "extent": {
+        "type": "FeatureCollection",
+        "features": []
+      },
+      "risk_types": []
+    }
+  ]
+}

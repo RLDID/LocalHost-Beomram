@@ -1,0 +1,17 @@
+{
+  "data_mode": "fixture",
+  "source": "demo-weather",
+  "source_record_id": "rain-01",
+  "revision": "1",
+  "kind": "forecast",
+  "area_id": "demo-area-01",
+  "point": {
+    "lat": 35.54,
+    "lon": 129.31
+  },
+  "issued_at": "2026-11-27T08:30:00Z",
+  "valid_at": "2026-11-27T09:00:00Z",
+  "collected_at": "2026-11-27T08:35:00Z",
+  "rain_mm": 12,
+  "interval_min": 60
+}

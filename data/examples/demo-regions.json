@@ -1,0 +1,34 @@
+{
+  "regions": [
+    {
+      "id": "venue",
+      "label": "현장 주변",
+      "view": "full",
+      "point": {
+        "lat": 35.54,
+        "lon": 129.31
+      },
+      "overview_bounds": [
+        129.285,
+        35.525,
+        129.335,
+        35.555
+      ]
+    },
+    {
+      "id": "geoje",
+      "label": "거제",
+      "view": "overview",
+      "point": {
+        "lat": 34.88,
+        "lon": 128.62
+      },
+      "overview_bounds": [
+        128.5,
+        34.8,
+        128.74,
+        34.96
+      ]
+    }
+  ]
+}

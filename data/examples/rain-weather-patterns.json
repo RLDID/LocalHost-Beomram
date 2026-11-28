@@ -1,0 +1,22 @@
+{
+  "data_mode": "fixture",
+  "interval_min": 60,
+  "default_pattern": "baseline",
+  "patterns": [
+    {
+      "id": "baseline",
+      "label": "기본",
+      "rain_mm_by_scenario": {"rain-none": 0, "rain-advisory": 25, "rain-warning": 50, "rain-extreme": 120}
+    },
+    {
+      "id": "short-burst",
+      "label": "단시간 폭우",
+      "rain_mm_by_scenario": {"rain-none": 0, "rain-advisory": 10, "rain-warning": 45, "rain-extreme": 104}
+    },
+    {
+      "id": "sustained-rain",
+      "label": "지속 호우",
+      "rain_mm_by_scenario": {"rain-none": 0, "rain-advisory": 45, "rain-warning": 55, "rain-extreme": 60}
+    }
+  ]
+}

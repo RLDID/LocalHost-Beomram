@@ -1,0 +1,24 @@
+범람 · 해운대 도시 3D 시연 자료
+
+haeundae.json은 해운대센트럴호텔 주변을 브라우저에서 그리기 위한 자료입니다. 아래 레이어들을 하나의 파일에 담았으며 각 레이어에는 해당 원자료의 이용 조건이 적용됩니다.
+
+건물·도로·해안 등 벡터 지형지물
+© OpenStreetMap contributors
+Open Database License (ODbL) 1.0
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+지면 표고
+Neal & Hawker, FABDEM V1-2, University of Bristol
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://research-information.bris.ac.uk/en/datasets/fabdem-v1-2/
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+원경의 토지피복
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+Creative Commons Attribution 4.0 International
+WorldCover 2021 v200의 해운대 지역을 발췌해 시가지·수목·낮은 식생·노출 지면으로 일반화했습니다.
+https://doi.org/10.5281/zenodo.7254221
+https://creativecommons.org/licenses/by/4.0/
+
+범람 팀은 시연 지역에 해당하는 표고 격자와 지형지물을 발췌해 3D 렌더링용 JSON으로 변환했습니다. 지면 높이는 이 격자로 표현하며 가상 강수·수심은 시연 중 별도로 적용합니다.

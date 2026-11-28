@@ -1,0 +1,75 @@
+{
+  "data_mode": "fixture",
+  "run_id": "demo-haeundae-hotel-02",
+  "issued_at": "2026-11-27T08:30:00Z",
+  "site_id": "haeundae-hotel",
+  "sites": [
+    { "site_id": "haeundae-hotel", "point": { "lat": 35.16094, "lon": 129.1672 } },
+    {
+      "site_id": "geoje-suwol",
+      "point": { "lat": 34.892269, "lon": 128.645012 },
+      "reason": "거제 수월 합성 예측 회차가 준비되지 않음"
+    }
+  ],
+  "frames": [
+    {
+      "phase": "outlook",
+      "valid_at": "2026-11-27T08:30:00Z",
+      "quality": "estimated",
+      "depth_m": 0,
+      "depth_range_m": null,
+      "extent": null,
+      "risk_types": []
+    },
+    {
+      "phase": "warning",
+      "valid_at": "2026-11-27T08:45:00Z",
+      "quality": "estimated",
+      "depth_m": 0.1,
+      "depth_range_m": null,
+      "extent": null,
+      "risk_types": ["flood"]
+    },
+    {
+      "phase": "danger",
+      "valid_at": "2026-11-27T08:50:00Z",
+      "quality": "estimated",
+      "depth_m": 0.4,
+      "depth_range_m": null,
+      "extent": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "test-area-01",
+            "properties": { "depth_range_m": [0.3, 0.5] },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[[129.16714, 35.16088], [129.16726, 35.16088], [129.16726, 35.161], [129.16714, 35.161], [129.16714, 35.16088]]]
+            }
+          },
+          {
+            "type": "Feature",
+            "id": "test-area-02",
+            "properties": { "depth_range_m": [0.8, 1.2] },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [[[129.1673, 35.16088], [129.16742, 35.16088], [129.16742, 35.161], [129.1673, 35.161], [129.1673, 35.16088]]]
+            }
+          }
+        ]
+      },
+      "risk_types": ["flood"]
+    },
+    {
+      "phase": "cleared",
+      "valid_at": "2026-11-27T09:05:00Z",
+      "quality": "unavailable",
+      "depth_m": null,
+      "depth_range_m": null,
+      "reason": "특보 해제 시각에 준비된 호텔 합성 수심 자료가 없음",
+      "extent": null,
+      "risk_types": []
+    }
+  ]
+}

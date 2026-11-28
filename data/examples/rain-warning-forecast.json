@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "fixture",
+  "status": "ok",
+  "scenario_id": "rain-warning",
+  "run_id": "demo-rain-warning-01",
+  "issued_at": "2026-11-27T08:00:00Z",
+  "point": {
+    "lat": 35.54,
+    "lon": 129.31
+  },
+  "frames": [
+    {
+      "valid_at": "2026-11-27T09:30:00Z",
+      "quality": "estimated",
+      "depth_m": 0.4,
+      "depth_range_m": null,
+      "extent": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "depth_range_m": [0.3, 0.5]
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [129.3095, 35.5395],
+                  [129.3105, 35.5395],
+                  [129.3105, 35.5405],
+                  [129.3095, 35.5405],
+                  [129.3095, 35.5395]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "risk_types": [
+        "flood"
+      ]
+    }
+  ]
+}

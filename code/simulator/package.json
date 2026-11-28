@@ -1,0 +1,53 @@
+{
+  "name": "@beomram/flood-scene",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./flood-scene.js",
+    "./family-scene": {
+      "types": "./family-scene.d.ts",
+      "default": "./family-scene.js"
+    },
+    "./guardian": {
+      "types": "./guardian-scene.d.ts",
+      "default": "./guardian-scene.js"
+    },
+    "./map-credits": {
+      "types": "./map-credits.d.ts",
+      "default": "./map-credits.js"
+    },
+    "./map-zoom": {
+      "types": "./map-zoom.d.ts",
+      "default": "./map-zoom.js"
+    },
+    "./operator-world": {
+      "types": "./operator-world.d.ts",
+      "default": "./operator-world.js"
+    },
+    "./ward-depth": {
+      "types": "./guardian-depth-feed.d.mts",
+      "default": "./guardian-depth-feed.mjs"
+    },
+    "./ward-depth-source": {
+      "types": "./ward-depth-source.d.ts",
+      "default": "./ward-depth-source.js"
+    },
+    "./naver-map": {
+      "types": "./naver-flood-map.d.ts",
+      "default": "./naver-flood-map.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "example:guardian": "node examples/guardian/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "sites": [
+    {
+      "site_id": "haeundae-hotel",
+      "label": "해운대센트럴호텔",
+      "point": {
+        "lat": 35.16094,
+        "lon": 129.1672
+      }
+    },
+    {
+      "site_id": "geoje-suwol",
+      "label": "거제 수월1지구",
+      "point": {
+        "lat": 34.892269,
+        "lon": 128.645012
+      }
+    }
+  ],
+  "outlook": {
+    "data_mode": "fixture",
+    "point": {
+      "lat": 35.16094,
+      "lon": 129.1672
+    },
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "haeundae-hotel",
+      "scenario_id": "haeundae-care-outlook",
+      "run_id": "demo-haeundae-hotel-02",
+      "valid_at": "2026-11-27T08:30:00Z",
+      "frame_revision": 1
+    },
+    "quality": "estimated",
+    "depth_cm": 0,
+    "depth_range_cm": null,
+    "reason": null,
+    "extent": {
+      "type": "FeatureCollection",
+      "features": []
+    }
+  },
+  "warning": {
+    "data_mode": "fixture",
+    "point": {
+      "lat": 35.16094,
+      "lon": 129.1672
+    },
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "haeundae-hotel",
+      "scenario_id": "haeundae-care-warning",
+      "run_id": "demo-haeundae-hotel-02",
+      "valid_at": "2026-11-27T08:45:00Z",
+      "frame_revision": 2
+    },
+    "quality": "estimated",
+    "depth_cm": 10,
+    "depth_range_cm": null,
+    "reason": null,
+    "extent": null
+  },
+  "danger": {
+    "data_mode": "fixture",
+    "point": {
+      "lat": 35.16094,
+      "lon": 129.1672
+    },
+    "quality": "estimated",
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "haeundae-hotel",
+      "scenario_id": "haeundae-care-danger",
+      "run_id": "demo-haeundae-hotel-02",
+      "valid_at": "2026-11-27T08:50:00Z",
+      "frame_revision": 3
+    },
+    "extent": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "test-area-01",
+          "properties": {
+            "depth_range_m": [
+              0.3,
+              0.5
+            ]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  129.16714,
+                  35.16088
+                ],
+                [
+                  129.16726,
+                  35.16088
+                ],
+                [
+                  129.16726,
+                  35.161
+                ],
+                [
+                  129.16714,
+                  35.161
+                ],
+                [
+                  129.16714,
+                  35.16088
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": "test-area-02",
+          "properties": {
+            "depth_range_m": [
+              0.8,
+              1.2
+            ]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  129.1673,
+                  35.16088
+                ],
+                [
+                  129.16742,
+                  35.16088
+                ],
+                [
+                  129.16742,
+                  35.161
+                ],
+                [
+                  129.1673,
+                  35.161
+                ],
+                [
+                  129.1673,
+                  35.16088
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "depth_cm": 40,
+    "depth_range_cm": null,
+    "reason": null
+  },
+  "geoje": {
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "geoje-suwol",
+      "scenario_id": "geoje-care-danger",
+      "run_id": null,
+      "valid_at": null,
+      "frame_revision": 1
+    },
+    "point": {
+      "lat": 34.892269,
+      "lon": 128.645012
+    },
+    "quality": "unavailable",
+    "extent": null,
+    "reason": "거제 수월 합성 예측 회차가 준비되지 않음",
+    "depth_cm": null,
+    "depth_range_cm": null,
+    "data_mode": "fixture"
+  }
+}

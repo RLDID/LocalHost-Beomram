@@ -1,0 +1,213 @@
+{
+  "test_id": "T09",
+  "description": "T09 웹앱과 서버 API의 인수용 합성 입력 및 기대값. steps에는 안부 응답과 모의 신고를 API로 직접 호출하는 예가 포함된다. 모든 수심은 지면 기준이며 시각은 UTC로 기록하고 한국시간으로 표시한다. site_presets와 warning_frame·danger_frame은 도시 기준 자료다. 단계별 city_depth_cm은 호텔 원점, depth_cm은 호텔 앞 횡단보도의 수심이다.",
+  "data_mode": "fixture",
+  "demo_id": "care-demo-01",
+  "pair_id": "pair-01",
+  "clients": [
+    {"device": 1, "role": "guardian", "entry": "/?role=guardian", "label": "서울의 보호자", "form_factor": "smartphone", "viewport": "mobile"},
+    {"device": 2, "role": "ward", "entry": "/?role=ward", "label": "피보호자", "form_factor": "smartphone", "viewport": "mobile"},
+    {"device": 3, "role": "operator", "entry": "/?role=operator", "label": "가상 환경 제어", "form_factor": "laptop"}
+  ],
+  "sign_in": {"method": "account_list", "submit_on_select": true},
+  "display_labels": {"weather": "모의 강수 예보", "depth": "침수 상황 예시"},
+  "site_presets": [
+    {"site_id": "haeundae-hotel", "label": "해운대센트럴호텔", "point": {"lat": 35.16094, "lon": 129.1672}},
+    {"site_id": "geoje-suwol", "label": "거제 수월1지구", "point": {"lat": 34.892269, "lon": 128.645012}}
+  ],
+  "ward_location": {"site_id": "haeundae-hotel", "label": "호텔 앞 횡단보도", "point": {"lat": 35.1606053, "lon": 129.1662462}},
+  "weather_controls": {
+    "site_id": "haeundae-hotel",
+    "interval_min": 60,
+    "playing": false,
+    "manual_rain_cases": [
+      {"rain_mm": 8, "phase": "outlook", "city_depth_cm": 0, "depth_cm": 0, "alarm": "none"},
+      {"rain_mm": 50, "phase": "warning", "city_depth_cm": 12, "depth_cm": 0, "alarm": "new"},
+      {"rain_mm": 51, "phase": "warning", "city_depth_cm": 12.4, "depth_cm": 0, "alarm": "same"},
+      {"rain_mm": 120, "phase": "danger", "city_depth_cm": 40, "depth_cm": 25.2, "alarm": "new"}
+    ],
+    "clock_controls": [{"speed": 20, "playing": true}, {"playing": false}, {"advance_minutes": 5}],
+    "independent_alert": {"from": {"phase": "outlook", "rain_mm": 8}, "change": {"mock_alert_level": "warning"}, "expected": {"phase": "outlook", "city_depth_cm": 0, "depth_cm": 0, "alarm": "new"}}
+  },
+  "warning_frame": {
+    "data_mode": "fixture",
+    "point": {"lat": 35.16094, "lon": 129.1672},
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "haeundae-hotel",
+      "scenario_id": "haeundae-care-warning",
+      "run_id": "demo-haeundae-hotel-02",
+      "valid_at": "2026-11-27T08:45:00Z",
+      "frame_revision": 2
+    },
+    "quality": "estimated",
+    "depth_cm": 10,
+    "depth_range_cm": null,
+    "reason": null,
+    "extent": null
+  },
+  "danger_frame": {
+    "data_mode": "fixture",
+    "point": {"lat": 35.16094, "lon": 129.1672},
+    "quality": "estimated",
+    "frame_key": {
+      "demo_id": "care-demo-01",
+      "site_id": "haeundae-hotel",
+      "scenario_id": "haeundae-care-danger",
+      "run_id": "demo-haeundae-hotel-02",
+      "valid_at": "2026-11-27T08:50:00Z",
+      "frame_revision": 3
+    },
+    "extent": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": "test-area-01",
+          "properties": {"depth_range_m": [0.3,0.5]},
+          "geometry": {"type": "Polygon", "coordinates": [[[129.16714,35.16088],[129.16726,35.16088],[129.16726,35.161],[129.16714,35.161],[129.16714,35.16088]]]}
+        },
+        {
+          "type": "Feature",
+          "id": "test-area-02",
+          "properties": {"depth_range_m": [0.8,1.2]},
+          "geometry": {"type": "Polygon", "coordinates": [[[129.1673,35.16088],[129.16742,35.16088],[129.16742,35.161],[129.1673,35.161],[129.1673,35.16088]]]}
+        }
+      ]
+    },
+    "depth_cm": 40,
+    "depth_range_cm": null,
+    "reason": null
+  },
+  "site_switch_cases": {
+    "geoje_no_forecast": {
+      "frame_key": {"demo_id": "care-demo-01", "site_id": "geoje-suwol", "scenario_id": "geoje-care-danger", "run_id": null, "valid_at": null, "frame_revision": 1},
+      "point": {"lat": 34.892269, "lon": 128.645012},
+      "quality": "unavailable",
+      "extent": null,
+      "reason": "거제 수월 합성 예측 회차가 준비되지 않음",
+      "depth_cm": null,
+      "depth_range_cm": null
+    },
+    "fixed_ward_location": {
+      "notification_site_id": "haeundae-hotel",
+      "operator_control_site_id": "geoje-suwol",
+      "requested_ward_site_id": "geoje-suwol",
+      "expected_http_status": 409,
+      "expected": "발표자가 거제 날씨를 바꿔도 가족 수심과 카드에는 해운대 횡단보도가 유지된다. 가족 위치를 거제로 변경하는 요청에는 FIXED_WARD_LOCATION이 반환된다."
+    },
+    "stale_response": {
+      "requested_site": "haeundae-hotel",
+      "requested_frame_revision": 3,
+      "newer_same_site_revision": 4,
+      "expected": "가족 웹앱이 같은 횡단보도의 최신 응답을 받은 뒤 이전 리비전을 수신해도 최신 시각·수심·물선을 유지한다."
+    }
+  },
+  "steps": [
+    {
+      "simulated_at": "2026-11-27T08:30:00Z",
+      "action": "발표자가 해운대의 모의 호우 예고를 시작한다. API 예시에서는 보호자 세션으로 POST /check-ins를 호출한다.",
+      "expected": {"phase": "outlook", "city_depth_cm": 0, "depth_cm": 0, "check_in_id": "check-01", "status": "pending"}
+    },
+    {"simulated_at": "2026-11-27T08:31:00Z", "action": "API 예시에서 피보호자 세션으로 POST /check-ins/check-01/reply에 okay를 보낸다.", "expected": {"check_in_id": "check-01", "answer": "okay", "status": "answered"}},
+    {
+      "simulated_at": "2026-11-27T08:45:00Z",
+      "action": "특보 단계에서 두 폰의 자동 경보를 닫는다. 보호자가 ‘어머니에게 지금 상황 보내기’로 카드를 미리 보고 ‘이대로 보내기’를 누른다.",
+      "expected": {
+        "phase": "warning",
+        "city_depth_cm": 10,
+        "depth_cm": 0,
+        "notification": {"notification_id": "notify-01", "check_in_id": "check-02", "site_id": "haeundae-hotel", "status": "sent"},
+        "check_in": {"check_in_id": "check-02", "status": "pending", "answer": null, "due_at": "2026-11-27T08:50:00Z"}
+      }
+    },
+    {"simulated_at": "2026-11-27T08:45:01Z", "action": "피보호자 웹앱의 전경에 알림이 표시된다.", "expected": {"notification_id": "notify-01", "status": "delivered"}},
+    {
+      "simulated_at": "2026-11-27T08:45:03Z",
+      "action": "피보호자가 펼쳐진 횡단보도 카드에서 ‘확인했어요’를 누른다. 카드 확인 후에도 서버의 안부 응답은 null이다.",
+      "expected": {"notification_id": "notify-01", "status": "confirmed", "depth_cm": 0, "answer": null}
+    },
+    {"simulated_at": "2026-11-27T08:49:59Z", "action": "시계를 안부 마감 직전까지 진행한다.", "expected": {"check_in_id": "check-02", "status": "pending", "answer": null}},
+    {
+      "simulated_at": "2026-11-27T08:50:00Z",
+      "action": "발표자가 침수 위험 단계로 바꾸면 두 폰에 새 경보가 뜨고 열린 카드의 수심이 갱신된다. API 예시에서는 기한이 지난 뒤 보호자 세션으로 POST /check-ins/check-02/contacts에 report를 보낸다.",
+      "expected": {
+        "phase": "danger",
+        "city_depth_cm": 40,
+        "depth_cm": 25.2,
+        "notification": {"notification_id": "notify-01", "check_in_id": "check-02", "site_id": "haeundae-hotel", "status": "confirmed"},
+        "check_in": {"check_in_id": "check-02", "status": "overdue", "answer": null},
+        "contact": {"kind": "report", "simulated": true}
+      }
+    },
+    {
+      "simulated_at": "2026-11-27T09:05:00Z",
+      "action": "발표자가 해운대에서 ‘특보 해제’를 누른다. 다음 카드를 보내기 전의 가족 상태를 확인한다.",
+      "expected": {"phase": "cleared", "city_depth_cm": 0, "depth_cm": 0, "check_ins": [], "contacts": [], "notifications": []}
+    }
+  ],
+  "ward_depth_response_at_overdue": {"depth_cm": 25.2},
+  "guardian_state_excerpt_at_overdue": {
+    "demo_id": "care-demo-01",
+    "pair_id": "pair-01",
+    "ward_location": {"site_id": "haeundae-hotel", "label": "호텔 앞 횡단보도"},
+    "environment": {"phase": "danger", "simulated_at": "2026-11-27T08:50:00Z", "mock_alert_level": "warning", "risk_alarm_id": "c8447457-15b9-4b01-8c64-66ed499081c8"},
+    "check_ins": [
+      {
+        "check_in_id": "check-01",
+        "status": "answered",
+        "answer": "okay",
+        "simulated_at": "2026-11-27T08:30:00Z",
+        "due_at": "2026-11-27T08:35:00Z",
+        "answered_at": "2026-11-27T08:31:00Z",
+        "recorded_at": "2026-11-27T13:00:20Z"
+      },
+      {
+        "check_in_id": "check-02",
+        "status": "overdue",
+        "answer": null,
+        "simulated_at": "2026-11-27T08:45:00Z",
+        "due_at": "2026-11-27T08:50:00Z",
+        "answered_at": null,
+        "recorded_at": "2026-11-27T13:01:58Z"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_id": "contact-01",
+        "check_in_id": "check-02",
+        "kind": "report",
+        "simulated": true,
+        "simulated_at": "2026-11-27T08:50:00Z",
+        "recorded_at": "2026-11-27T13:02:00Z"
+      }
+    ],
+    "depth_cm": 25.2,
+    "notifications": [
+      {
+        "notification_id": "notify-01",
+        "check_in_id": "check-02",
+        "site_id": "haeundae-hotel",
+        "status": "confirmed",
+        "sent_at": "2026-11-27T08:45:00Z",
+        "delivered_at": "2026-11-27T08:45:01Z",
+        "opened_at": "2026-11-27T08:45:03Z",
+        "confirmed_at": "2026-11-27T08:45:03Z",
+        "recorded_at": "2026-11-27T13:01:32Z"
+      }
+    ]
+  },
+  "depth_cases_description": "source는 도시 기준점에서 읽은 원천(m)이고 expected는 이를 cm로 환산한 도시 프레임이다. family_response는 해당 프레임을 횡단보도에서 평가한 단일 수심이다.",
+  "depth_cases": [
+    {"phase": "outlook", "source": {"depth_m": 0, "depth_range_m": null}, "family_response": {"depth_cm": 0}, "expected": {"quality": "estimated", "depth_cm": 0, "depth_range_cm": null, "reason": null}},
+    {"phase": "warning", "source": {"depth_m": 0.1, "depth_range_m": null}, "family_response": {"depth_cm": 0}, "expected": {"quality": "estimated", "depth_cm": 10, "depth_range_cm": null, "reason": null}},
+    {"phase": "danger", "source": {"depth_m": 0.4, "depth_range_m": null}, "family_response": {"depth_cm": 25.2}, "expected": {"quality": "estimated", "depth_cm": 40, "depth_range_cm": null, "reason": null}},
+    {"source": {"depth_m": 0.125, "depth_range_m": null}, "family_response": {"depth_cm": 0}, "expected": {"quality": "estimated", "depth_cm": 12.5, "depth_range_cm": null, "reason": null}},
+    {"source": {"depth_m": null, "depth_range_m": [0.4,0.6]}, "family_response": {"depth_cm": null}, "expected": {"quality": "range_only", "depth_cm": null, "depth_range_cm": [40,60], "reason": null}},
+    {
+      "source": {"depth_m": null, "depth_range_m": null},
+      "family_response": {"depth_cm": null},
+      "expected": {"quality": "unavailable", "depth_cm": null, "depth_range_cm": null, "reason": "거제 수월 합성 예측 회차가 준비되지 않음"}
+    }
+  ]
+}
